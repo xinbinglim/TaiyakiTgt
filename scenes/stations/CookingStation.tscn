@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dfa36jc88q3fi"]
+
+[ext_resource type="Script" uid="uid://bbensj7xxwpxt" path="res://scripts/cooking_station.gd" id="1_nns07"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_avkxo"]
+radius = 45.0
+
+[node name="CookingStation" type="Area2D" unique_id=1115830807]
+script = ExtResource("1_nns07")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1491307100]
+offset_left = -35.0
+offset_top = -25.0
+offset_right = 35.0
+offset_bottom = 25.0
+color = Color(0.6509804, 0.36078432, 0.25882354, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1199386351]
+shape = SubResource("CircleShape2D_avkxo")

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cbgpxqc0jil4o"]
+
+[ext_resource type="Script" uid="uid://bic8yg5gq6ske" path="res://scripts/customer.gd" id="1_kv33h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ptf86"]
+radius = 28.0
+
+[node name="Customer" type="Area2D" unique_id=1568759188]
+script = ExtResource("1_kv33h")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1459715765]
+offset_left = -18.0
+offset_top = -24.0
+offset_right = 18.0
+offset_bottom = 24.0
+color = Color(0.9137255, 0.627451, 0.627451, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=894494126]
+shape = SubResource("CircleShape2D_ptf86")
+
+[node name="Label" type="Label" parent="." unique_id=2014653931]
+offset_left = -29.0
+offset_top = -52.0
+offset_right = 30.0
+offset_bottom = -29.0
+text = "Taiyaki!"

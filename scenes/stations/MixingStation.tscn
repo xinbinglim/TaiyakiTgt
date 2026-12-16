@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bylbyp8k3s5bg"]
+
+[ext_resource type="Script" uid="uid://cxvydd3ekda24" path="res://scripts/mixing_station.gd" id="1_avkxo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qaxay"]
+radius = 45.0
+
+[node name="MixingStation" type="Area2D" unique_id=274070760]
+script = ExtResource("1_avkxo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1766162363]
+offset_left = -35.0
+offset_top = -25.0
+offset_right = 35.0
+offset_bottom = 25.0
+color = Color(0.76862746, 0.60784316, 0.4745098, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718650286]
+shape = SubResource("CircleShape2D_qaxay")

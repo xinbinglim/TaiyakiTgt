@@ -43,3 +43,6 @@ func pick_up_item(item_name: String):
 		return
 	held_item = item_name
 	print("Picked up: ", held_item)
+
+func consume_item():
+	held_item = ""

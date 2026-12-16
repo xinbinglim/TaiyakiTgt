@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfbem6b058o5b"]
+
+[ext_resource type="Script" uid="uid://bjeumdoabjqia" path="res://scripts/egg_station.gd" id="1_6rgpn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gwb17"]
+radius = 28.0
+
+[node name="EggStation" type="Area2D" unique_id=1935198884]
+script = ExtResource("1_6rgpn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=393376875]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(1, 0.92156863, 0.35686275, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=784138251]
+shape = SubResource("CircleShape2D_gwb17")
