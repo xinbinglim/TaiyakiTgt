@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c0ukpp1uo1kv4"]
+
+[ext_resource type="Texture2D" uid="uid://dbad5b8uf4jxa" path="res://assets/characters/16x32 Idle-Sheet.png" id="1_46ybd"]
+[ext_resource type="Script" uid="uid://dapbp6guy7qo0" path="res://scripts/Player.gd" id="1_vodpx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vodpx"]
+atlas = ExtResource("1_46ybd")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wry2o"]
+atlas = ExtResource("1_46ybd")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wciw6"]
+atlas = ExtResource("1_46ybd")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smcha"]
+atlas = ExtResource("1_46ybd")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8edsi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vodpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wry2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wciw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smcha")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vodpx"]
+radius = 7.0
+height = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wciw6"]
+radius = 32.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1431534970]
+script = ExtResource("1_vodpx")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=363322055]
+sprite_frames = SubResource("SpriteFrames_8edsi")
+frame_progress = 0.7623409
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1325841340]
+position = Vector2(0, 11)
+shape = SubResource("CapsuleShape2D_vodpx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1413849710]
+zoom = Vector2(2, 2)
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1288322950]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1694928664]
+position = Vector2(0, 11)
+shape = SubResource("CircleShape2D_wciw6")
