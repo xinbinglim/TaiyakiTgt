@@ -1,11 +1,13 @@
 extends Node
 
+const PORT := 9080
+const LOCAL_SERVER_URL := "ws://127.0.0.1:9080"
 
-# Called when the node enters the scene tree for the first time.
+var peer: WebSocketMultiplayerPeer
+
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	multiplayer.peer_connected.connect(on_peer_connected)
+	multiplayer.peer_disconnected.connect(on_peer_disconnected)
+	multiplayer.connected_to_server.connect(on_connected)
+	multiplayer.connection_failed.connect(on_connection_failed)
+	multiplayer.server_disconnected.connect(on_server_disconnected)
