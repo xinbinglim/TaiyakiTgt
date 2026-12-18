@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
-@export var move_speed: float = 180.0
+@export var move_speed: float = 150.0
+@export var run_speed: float = 200.0
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var character_sprite: AnimatedSprite2D = $Sprite
 
@@ -51,19 +52,25 @@ func _physics_process(delta: float) -> void:
         "move_down"
 	)
 	if Input.is_action_just_pressed("interact"):
-		is_interacting = true
-		play_character_animation("interact")
-		try_interact()
-		velocity = Vector2.ZERO
-		move_and_slide()
-		return
+		if try_interact():
+			is_interacting = true
+			play_character_animation("interact")
+			velocity = Vector2.ZERO
+			move_and_slide()
+			return
+		
+	var is_running := Input.is_key_pressed(KEY_SHIFT)
+
 	if direction != Vector2.ZERO:
 		update_facing(direction)
-		play_character_animation("walk")
+		if is_running:
+			play_character_animation("run")
+		else:
+			play_character_animation("walk")
 	else:
 		play_character_animation("idle")
 		
-	velocity = direction * move_speed
+	velocity = direction * (run_speed if is_running else move_speed)
 	move_and_slide()
 	
 	sync_timer += delta
@@ -72,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		if multiplayer.has_multiplayer_peer() and multiplayer.get_peers().size() > 0:
 			rpc("sync_position", global_position)
 	
-func try_interact() -> void:
+func try_interact() -> bool:
 	var nearest_station: Area2D = null
 	var nearest_distance: float = INF
 	
@@ -87,11 +94,12 @@ func try_interact() -> void:
 	
 	if nearest_station == null:
 		print("No station nearby...")
-		return
+		return false
 	if multiplayer.is_server():
 		nearest_station.interact(self)
 	else:
 		request_interaction.rpc_id(1, nearest_station.get_path())
+	return true
 
 @rpc("any_peer", "call_remote", 'reliable')
 func request_interaction(station_path: NodePath):

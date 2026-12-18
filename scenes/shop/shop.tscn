@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bfbem6b058o5b" path="res://scenes/stations/EggStation.tscn" id="2_ctpgp"]
 [ext_resource type="PackedScene" uid="uid://dbbc1fmjt73vp" path="res://scenes/stations/FlourStation.tscn" id="2_qaxay"]
 [ext_resource type="PackedScene" uid="uid://dfa36jc88q3fi" path="res://scenes/stations/CookingStation.tscn" id="4_ctpgp"]
-[ext_resource type="PackedScene" uid="uid://cbgpxqc0jil4o" path="res://scenes/shop/Customer.tscn" id="5_ptf86"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qaxay"]
 size = Vector2(2000, 64)
@@ -65,8 +64,17 @@ position = Vector2(1000, 500)
 [node name="CookingStation" parent="." unique_id=1115830807 instance=ExtResource("4_ctpgp")]
 position = Vector2(1200, 500)
 
-[node name="Customer" parent="." unique_id=1568759188 instance=ExtResource("5_ptf86")]
-position = Vector2(1500, 700)
+[node name="Players" type="Node2D" parent="." unique_id=710637224]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1684254013]
+_spawnable_scenes = PackedStringArray("uid://c0ukpp1uo1kv4")
+spawn_path = NodePath("../Players")
+
+[node name="CustomerSpawn" type="Marker2D" parent="." unique_id=1616572368]
+position = Vector2(1814, 693)
+
+[node name="CustomerWaitingSpot" type="Marker2D" parent="." unique_id=479372433]
+position = Vector2(1295, 639)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1631604191]
 
@@ -76,9 +84,3 @@ offset_top = 30.0
 offset_right = 91.0
 offset_bottom = 53.0
 text = "Coins: 0"
-
-[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1684254013]
-_spawnable_scenes = PackedStringArray("uid://c0ukpp1uo1kv4")
-spawn_path = NodePath("../Players")
-
-[node name="Players" type="Node2D" parent="." unique_id=710637224]

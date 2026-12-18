@@ -17,3 +17,13 @@ color = Color(0.76862746, 0.60784316, 0.4745098, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718650286]
 shape = SubResource("CircleShape2D_qaxay")
+
+[node name="Label" type="Label" parent="." unique_id=223872622]
+offset_left = -31.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Mixing"
+horizontal_alignment = 1
+vertical_alignment = 1

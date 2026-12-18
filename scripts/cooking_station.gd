@@ -3,13 +3,18 @@ extends Area2D
 var is_cooking := false
 var is_ready := false
 
+var flash_tween: Tween
+var original_modulate: Color
+
 func _ready() -> void:
 	add_to_group("interactable")
+	original_modulate = modulate
 	
 func interact(player: Node):
+	flash.rpc()
 	if is_ready:
 		if player.held_item == "":
-			player.pick_up_item("Taiyaki")
+			player.pick_up_item("taiyaki")
 			is_ready = false
 			rpc("sync_state", is_cooking, is_ready)
 			print("Taiyaki collected!")
@@ -39,3 +44,14 @@ func sync_state(cooking: bool, ready: bool):
 	is_cooking = cooking
 	is_ready = ready
 	
+@rpc("authority", "call_local", "reliable")
+func flash():
+	if flash_tween and flash_tween.is_running():
+		flash_tween.kill()
+	flash_tween = create_tween()
+	flash_tween.tween_property(
+		self, "modulate", Color(1.0, 0.85, 0.35), 0.08
+	)
+	flash_tween.tween_property(
+		self, "modulate", original_modulate, 0.2
+	)

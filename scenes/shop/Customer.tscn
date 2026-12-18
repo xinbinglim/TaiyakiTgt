@@ -1,9 +1,31 @@
 [gd_scene format=3 uid="uid://cbgpxqc0jil4o"]
 
 [ext_resource type="Script" uid="uid://bic8yg5gq6ske" path="res://scripts/customer.gd" id="1_kv33h"]
+[ext_resource type="Texture2D" uid="uid://3vguyg2ys6hv" path="res://assets/speechbubble.png" id="2_aou1b"]
+[ext_resource type="Texture2D" uid="uid://bpmkm64okx8tv" path="res://assets/heart.png" id="3_hymb5"]
+[ext_resource type="Texture2D" uid="uid://bk0m3i4schmjv" path="res://assets/taiyakiwithoutbg100px.png" id="4_3dt42"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ptf86"]
 radius = 28.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7x6e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_hymb5")
+}],
+"loop": 1,
+"name": &"heart",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_3dt42")
+}],
+"loop": 0,
+"name": &"taiyaki",
+"speed": 5.0
+}]
 
 [node name="Customer" type="Area2D" unique_id=1568759188]
 script = ExtResource("1_kv33h")
@@ -18,9 +40,27 @@ color = Color(0.9137255, 0.627451, 0.627451, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=894494126]
 shape = SubResource("CircleShape2D_ptf86")
 
-[node name="Label" type="Label" parent="." unique_id=2014653931]
-offset_left = -29.0
-offset_top = -52.0
-offset_right = 30.0
-offset_bottom = -29.0
-text = "Taiyaki!"
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1947125246]
+offset_left = -25.0
+offset_top = -75.0
+offset_right = 25.0
+offset_bottom = -25.0
+texture = ExtResource("2_aou1b")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="OrderItem" type="AnimatedSprite2D" parent="." unique_id=978580885]
+position = Vector2(1, -51)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_t7x6e")
+animation = &"taiyaki"
+
+[node name="Label" type="Label" parent="." unique_id=911960711]
+offset_left = -38.0
+offset_top = -12.0
+offset_right = 38.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Customer"
+horizontal_alignment = 1
+vertical_alignment = 1
