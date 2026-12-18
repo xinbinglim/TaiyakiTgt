@@ -15,7 +15,12 @@ func interact(player: Node):
 	if player.held_item == order_item:
 		player.consume_item()
 		served = true
+		rpc("sync_served", true)
 		print("Order completed! + 10 coins")
 		order_completed.emit(10)
 	else:
 		print("Customer wants: ", order_item)
+
+@rpc("authority", "call_local", "reliable")
+func sync_served(value: bool):
+	served = value

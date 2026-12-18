@@ -9,19 +9,24 @@ var coins := 0
 
 func _ready() -> void:
 	customer.order_completed.connect(on_order_completed)
-	update_score()
-	setup_multiplayer()
+	player_spawner.spawn_function = spawn_player
+	multiplayer.peer_connected.connect(on_peer_connected)
+	multiplayer.peer_disconnected.connect(on_peer_disconnected)
 
 func on_order_completed(points: int):
+	if not multiplayer.is_server():
+		return
 	coins += points
-	update_score()
+	rpc("sync_score", coins)
+	
 
 func update_score():
 	score_label.text = "Coins: " + str(coins)
 
-func setup_multiplayer():
-	player_spawner.spawn_function = spawn_player
-	multiplayer.peer_connected.connect(on_peer_connected)
+@rpc("authority", "call_local", "reliable")
+func sync_score(new_score: int):
+	coins = new_score
+	update_score()
 
 func spawn_player(peer_id: Variant) -> Node:
 	var player = PLAYER_SCENE.instantiate()
@@ -39,6 +44,15 @@ func on_peer_connected(peer_id: int):
 	if multiplayer.is_server():
 		print("Spawning player: ", peer_id)
 		player_spawner.spawn(peer_id)
+		
+func on_peer_disconnected(peer_id: int):
+	if not multiplayer.is_server():
+		return
+	var player = $Players.get_node_or_null(str(peer_id))
+	
+	if player:
+		player.queue_free()
+		print("Remove disconnected player: ", peer_id)
 
 func spawn_host_player():
 	if multiplayer.is_server():

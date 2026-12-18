@@ -47,6 +47,7 @@ height = 26.0
 radius = 32.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1431534970]
+collision_layer = 2
 script = ExtResource("1_vodpx")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=363322055]

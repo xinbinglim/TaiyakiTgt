@@ -3,9 +3,16 @@ extends CharacterBody2D
 @export var move_speed: float = 180.0
 @onready var interaction_area: Area2D = $InteractionArea
 
+var sync_timer := 0.0
 var held_item: String = ""
+var target_position: Vector2
 
 func _ready() -> void:
+	set_collision_layer_value(1, false)
+	set_collision_layer_value(2, true)
+	set_collision_mask_value(1, true)
+	set_collision_mask_value(2, false)
+	target_position = global_position
 	var is_local_player := is_multiplayer_authority()
 	$Camera2D.enabled = is_local_player
 	if is_local_player:
@@ -17,8 +24,14 @@ func _ready() -> void:
 		" | Can control: ", is_local_player
 	)
 
-func _physics_process(_delta: float) -> void:
-	
+func _process(delta: float) -> void:
+	if not is_multiplayer_authority():
+		global_position = global_position.lerp(
+			target_position,
+			1.0 - exp(-18.0 * delta)
+		)
+
+func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	var direction := Input.get_vector(
@@ -31,8 +44,11 @@ func _physics_process(_delta: float) -> void:
 		try_interact()
 	velocity = direction * move_speed
 	move_and_slide()
-	if multiplayer.has_multiplayer_peer() and multiplayer.get_peers().size() > 0:
-		rpc("sync_position", global_position)
+	sync_timer += delta
+	if sync_timer >= 0.015:
+		sync_timer = 0.0
+		if multiplayer.has_multiplayer_peer() and multiplayer.get_peers().size() > 0:
+			rpc("sync_position", global_position)
 	
 func try_interact() -> void:
 	var nearest_station: Area2D = null
@@ -47,22 +63,55 @@ func try_interact() -> void:
 				nearest_distance = distance
 				nearest_station = area
 	
-	if nearest_station != null:
+	if nearest_station == null:
+		print("No station nearby...")
+		return
+	if multiplayer.is_server():
 		nearest_station.interact(self)
 	else:
-		print("No station nearby...")
+		request_interaction.rpc_id(1, nearest_station.get_path())
 
+@rpc("any_peer", "call_remote", 'reliable')
+func request_interaction(station_path: NodePath):
+	if not multiplayer.is_server():
+		return
+	
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id != get_multiplayer_authority():
+		return
+	var station = get_tree().current_scene.get_node_or_null(station_path)
+	if station == null or not station.is_in_group("interactable"):
+		return
+	if global_position.distance_to(station.global_position) > 100.0:
+		return
+	
+	station.interact(self)
+	
 func pick_up_item(item_name: String):
+	if not multiplayer.is_server():
+		return
 	if held_item != "":
 		print("Your hands are full! Carrying: ", held_item)
 		return
 	held_item = item_name
+	rpc("sync_held_item", held_item)
 	print("Picked up: ", held_item)
 
 func consume_item():
+	if not multiplayer.is_server():
+		return
 	held_item = ""
+	rpc("sync_held_item", held_item)
 
-@rpc("authority", "call_remote", 'unreliable')
+@rpc("any_peer", "call_local", 'reliable')
+func sync_held_item(item_name: String):
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id != 0 and sender_id != 1:
+		return
+	held_item = item_name
+
+
+@rpc("authority", "call_remote", 'reliable')
 func sync_position(new_position: Vector2):
 	if not is_multiplayer_authority():
-		global_position = new_position
+		target_position = new_position

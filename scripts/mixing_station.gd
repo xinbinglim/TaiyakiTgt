@@ -13,17 +13,25 @@ func interact(player: Node):
 			has_flour = false
 			has_egg = false
 			print("Batter collected")
+			rpc("sync_state", has_flour, has_egg)
 		else:
 			print("Your hands are full!")
 		return
 		
 	if player.held_item == "Flour" and not has_flour:
-		has_flour = true
 		player.consume_item()
+		has_flour = true
 		print("Flour added!")
 	elif player.held_item == "Egg" and not has_egg:
-		has_egg = true
 		player.consume_item()
+		has_egg = true
 		print("Egg added!")
 	else:
 		print("Need flour and egg!")
+	
+	rpc("sync_state", has_flour, has_egg)
+
+@rpc("authority", "call_local", "reliable")
+func sync_state(flour: bool, egg: bool):
+	has_flour = flour
+	has_egg = egg
