@@ -44,7 +44,6 @@ func host_server():
 		print("Server failed to start: ", error)
 		return
 	multiplayer.multiplayer_peer = peer
-	get_tree().current_scene.call_deferred("spawn_host_player")
 	print("Server started on port ", port)
 
 func join_server(url: String):
