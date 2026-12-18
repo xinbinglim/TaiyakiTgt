@@ -1,7 +1,7 @@
 extends Node
 
 const DEFAULT_PORT := 9080
-const LOCAL_SERVER_URL := "ws://127.0.0.1:9080"
+const LOCAL_SERVER_URL := "wss://taiyaki.xinbinglim.hackclub.app"
 
 var peer: WebSocketMultiplayerPeer
 
