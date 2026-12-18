@@ -1,6 +1,6 @@
 extends Node
 
-const PORT := 9080
+const DEFAULT_PORT := 9080
 const LOCAL_SERVER_URL := "ws://127.0.0.1:9080"
 
 var peer: WebSocketMultiplayerPeer
@@ -11,7 +11,9 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(on_connected)
 	multiplayer.connection_failed.connect(on_connection_failed)
 	multiplayer.server_disconnected.connect(on_server_disconnected)
-
+	if OS.get_cmdline_user_args().has("--server"):
+		host_server()
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey:
 		return
@@ -24,20 +26,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.keycode == KEY_K:
 		disconnect_server()
 
+func get_server_port() -> int:
+	var port_text := OS.get_environment("PORT")
+	if port_text.is_valid_int():
+		return int(port_text)
+	return DEFAULT_PORT
+
 func host_server():
 	if OS.has_feature("web"):
 		print("Web browsers cannot host the server.")
 		return
 	disconnect_server()
-	
+	var port := get_server_port()
 	peer = WebSocketMultiplayerPeer.new()
-	var error := peer.create_server(PORT, "0.0.0.0")
+	var error := peer.create_server(port, "0.0.0.0")
 	if error != OK:
 		print("Server failed to start: ", error)
 		return
 	multiplayer.multiplayer_peer = peer
 	get_tree().current_scene.call_deferred("spawn_host_player")
-	print("Server started on port ", PORT)
+	print("Server started on port ", port)
 
 func join_server(url: String):
 	disconnect_server()
@@ -46,6 +54,7 @@ func join_server(url: String):
 	var error := peer.create_client(url)
 	if error != OK:
 		print("Connection failed to start: ", error)
+		peer = null
 		return
 	
 	multiplayer.multiplayer_peer = peer

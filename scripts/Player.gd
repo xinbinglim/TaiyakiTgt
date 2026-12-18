@@ -2,12 +2,16 @@ extends CharacterBody2D
 
 @export var move_speed: float = 180.0
 @onready var interaction_area: Area2D = $InteractionArea
+@onready var character_sprite: AnimatedSprite2D = $Sprite
 
 var sync_timer := 0.0
 var held_item: String = ""
 var target_position: Vector2
+var last_facing := "down"
+var is_interacting := false
 
 func _ready() -> void:
+	character_sprite.animation_finished.connect(on_animation_finished)
 	set_collision_layer_value(1, false)
 	set_collision_layer_value(2, true)
 	set_collision_mask_value(1, true)
@@ -34,6 +38,12 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
+		
+	if is_interacting:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+		
 	var direction := Input.get_vector(
 		"move_left",
 		"move_right",
@@ -41,9 +51,21 @@ func _physics_process(delta: float) -> void:
         "move_down"
 	)
 	if Input.is_action_just_pressed("interact"):
+		is_interacting = true
+		play_character_animation("interact")
 		try_interact()
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+	if direction != Vector2.ZERO:
+		update_facing(direction)
+		play_character_animation("walk")
+	else:
+		play_character_animation("idle")
+		
 	velocity = direction * move_speed
 	move_and_slide()
+	
 	sync_timer += delta
 	if sync_timer >= 0.015:
 		sync_timer = 0.0
@@ -115,3 +137,37 @@ func sync_held_item(item_name: String):
 func sync_position(new_position: Vector2):
 	if not is_multiplayer_authority():
 		target_position = new_position
+
+func update_facing(direction: Vector2):
+	if abs(direction.x) < 0.35:
+		last_facing="up" if direction.y < 0 else "down"
+	elif abs(direction.y) < 0.35:
+		last_facing = "right"
+	else:
+		last_facing = "up_right" if direction.y < 0 else 'down_right'
+	
+	character_sprite.flip_h = direction.x < 0
+
+func play_character_animation(action: String):
+	var animation_name := action + '_' + last_facing
+	
+	if character_sprite.animation == animation_name and character_sprite.is_playing():
+		return
+	
+	if not character_sprite.sprite_frames.has_animation(animation_name):
+		print("Missing animation: ", animation_name)
+		return
+	
+	character_sprite.play(animation_name)
+	if multiplayer.has_multiplayer_peer() and multiplayer.get_peers().size() > 0:
+		rpc("sync_character_animation", animation_name, character_sprite.flip_h)
+	
+
+@rpc("authority", "call_remote", "reliable")
+func sync_character_animation(animation_name: String, flip: bool):
+	character_sprite.flip_h = flip
+	character_sprite.play(animation_name)
+
+func on_animation_finished():
+	if character_sprite.animation.begins_with("interact_"):
+		is_interacting = false
