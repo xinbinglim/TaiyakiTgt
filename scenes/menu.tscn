@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://b5wq0xwol4f6d"]
+
+[ext_resource type="Script" uid="uid://b0pvnpvgwerac" path="res://scripts/menu.gd" id="1_mj5lg"]
+[ext_resource type="Texture2D" uid="uid://f8inkuc2554s" path="res://assets/sakura-1.png" id="2_mj5lg"]
+[ext_resource type="Texture2D" uid="uid://bs5p1eydkrb0b" path="res://assets/sakura-2.png" id="3_ufwb2"]
+[ext_resource type="Texture2D" uid="uid://dngyln8k01lm6" path="res://assets/sakura-3.png" id="4_6cdou"]
+[ext_resource type="Texture2D" uid="uid://ca3jd8pt5yxmx" path="res://assets/sakura-4.png" id="5_i42df"]
+[ext_resource type="Texture2D" uid="uid://d3elmt3ygbq6p" path="res://assets/sakura-5.png" id="6_7jp70"]
+[ext_resource type="Texture2D" uid="uid://diaymhnx7klf1" path="res://assets/sakura-6.png" id="7_mxgkd"]
+[ext_resource type="Texture2D" uid="uid://dqdcp0k7ga2er" path="res://assets/sakura-7.png" id="8_g6gyw"]
+[ext_resource type="Texture2D" uid="uid://13cwxp2pktyh" path="res://assets/sakura-8.png" id="9_3dmrc"]
+[ext_resource type="Texture2D" uid="uid://ddvihxcm4023s" path="res://assets/sakura-9.png" id="10_81l6r"]
+[ext_resource type="Texture2D" uid="uid://dsfxc7wx8n6g0" path="res://assets/sakura-10.png" id="11_rsfmq"]
+[ext_resource type="Texture2D" uid="uid://csyit8tha2aq0" path="res://assets/taiyaki shop.png" id="12_ufwb2"]
+[ext_resource type="Texture2D" uid="uid://b0xur70iy2k0b" path="res://assets/taiyakiwithoutbg.png" id="13_6cdou"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oi1it"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mj5lg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ufwb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6cdou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_i42df")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7jp70")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mxgkd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_g6gyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3dmrc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3dmrc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_81l6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rsfmq")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Menu" type="Control" unique_id=587871881]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mj5lg")
+
+[node name="Timer" type="Timer" parent="." unique_id=1531893363]
+autostart = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1182418496]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 1152.0
+offset_bottom = 844.0
+texture = ExtResource("12_ufwb2")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="SakuraAnimation" type="AnimatedSprite2D" parent="." unique_id=1180381734]
+position = Vector2(603, 332)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_oi1it")
+autoplay = "default"
+frame = 10
+frame_progress = 1.0
+
+[node name="TaiyakiIcon" type="TextureRect" parent="." unique_id=1532858371]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 306.0
+offset_right = 635.0
+offset_bottom = 382.0
+texture = ExtResource("13_6cdou")
+expand_mode = 1
+stretch_mode = 4
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
