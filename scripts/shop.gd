@@ -56,6 +56,9 @@ func on_peer_connected(peer_id: int):
 		print("Spawning player: ", peer_id)
 		player_spawner.spawn(peer_id)
 		
+		if customer_active:
+			rpc_id(peer_id, "spawn_customer", next_customer_id)
+		
 func on_peer_disconnected(peer_id: int):
 	if not multiplayer.is_server():
 		return
