@@ -218,9 +218,7 @@ func display_chat_message(sender_id: int, message: String):
 func sync_player_name(peer_id: int, chosen_name: String):
 	player_names[peer_id] = chosen_name
 
-@rpc("authority", "call_local", "reliable")
-func sync_player_name(peer_id: int, player_name: String):
 	var player = $Players.get_node_or_null(str(peer_id))
 
 	if player:
-		player.set_player_name(player_name)
+		player.set_player_name(chosen_name)
