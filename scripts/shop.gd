@@ -42,7 +42,7 @@ func client_ready(chosen_name: String):
 		clean_name = "Player " + str(peer_id)
 		
 	player_names[peer_id] = clean_name
-	if not $Player.has_node(str(peer_id)):
+	if not $Players.has_node(str(peer_id)):
 		print("Client ready, spawning player: ", peer_id)
 		player_spawner.spawn(peer_id)
 	
