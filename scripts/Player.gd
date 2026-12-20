@@ -43,7 +43,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	if not is_multiplayer_authority():
-		print("LOST AUTHORITY: ", name, " | My ID: ", multiplayer.get_unique_id())
 		return
 	if is_interacting:
 		velocity = Vector2.ZERO
