@@ -34,3 +34,15 @@ vertical_alignment = 1
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=579678161]
 position = Vector2(0, -7)
 texture = ExtResource("3_kxvns")
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1524197961]
+offset_left = -29.0
+offset_top = -43.0
+offset_right = 30.0
+offset_bottom = -20.0
+theme_override_fonts/font = ExtResource("2_rvf5p")
+theme_override_font_sizes/font_size = 10
+text = "NEEDS BATTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
