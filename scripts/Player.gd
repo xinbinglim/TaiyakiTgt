@@ -29,6 +29,8 @@ func _ready() -> void:
 		" | Authority: ", get_multiplayer_authority(),
 		" | Can control: ", is_local_player
 	)
+	print("Current scene path: ", get_tree().current_scene.get_path())
+	print("PlayerSpawner path: ", $PlayerSpawner.get_path())
 
 func _process(delta: float) -> void:
 	if not is_multiplayer_authority():
