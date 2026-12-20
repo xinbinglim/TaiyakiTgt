@@ -26,9 +26,32 @@ func _ready() -> void:
 	chat_input.text_submitted.connect(send_chat_message)
 	send_button.pressed.connect(send_chat_message)
 	if not multiplayer.is_server():
-		call_deferred("send_player_name")
+		call_deferred("notify_server_ready")
 	
+func notify_server_ready():
+	rpc_id(1, "client_ready", NetworkManager.player_name)
+
+
+@rpc("any_peer","call_remote", "reliable")
+func client_ready(chosen_name: String):
+	if not multiplayer.is_server():
+		return
+	var peer_id := multiplayer.get_remote_sender_id()
+	var clean_name := chosen_name.strip_edges().substr(0, 16)
+	if clean_name.is_empty():
+		clean_name = "Player " + str(peer_id)
+		
+	player_names[peer_id] = clean_name
+	if not $Player.has_node(str(peer_id)):
+		print("Client ready, spawning player: ", peer_id)
+		player_spawner.spawn(peer_id)
 	
+	rpc("sync_player_name", peer_id, clean_name)
+	
+	if customer_active:
+		rpc_id(peer_id, "spawn_customer", next_customer_id)
+	
+
 func on_order_completed(points: int):
 	if not multiplayer.is_server():
 		return
@@ -65,11 +88,7 @@ func spawn_player(peer_id: Variant) -> Node:
 func on_peer_connected(peer_id: int):
 	if not multiplayer.is_server():
 		return
-	print("Spawning player: ", peer_id)
-	player_spawner.spawn(peer_id)
-		
-	if customer_active:
-		rpc_id(peer_id, "spawn_customer", next_customer_id)
+	print("Player connected: ", peer_id)
 	
 	
 	
@@ -189,22 +208,6 @@ func display_chat_message(sender_id: int, message: String):
 	chat_messages.add_text(sender_name + ": " + message + "\n")
 	chat_messages.scroll_to_line(chat_messages.get_line_count())
 
-func send_player_name():
-	rpc_id(1, "register_player_name", NetworkManager.player_name)
-	
-@rpc("any_peer", "call_remote", "reliable")
-func register_player_name(chosen_name: String):
-	if not multiplayer.is_server():
-		return
-	
-	var sender_id := multiplayer.get_remote_sender_id()
-	var clean_name := chosen_name.strip_edges().substr(0, 16)
-	
-	if clean_name.is_empty():
-		clean_name = "Player " + str(sender_id)
-	
-	player_names[sender_id] = clean_name
-	rpc("sync_player_name", sender_id, clean_name)
 
 @rpc("authority", "call_local", "reliable")
 func sync_player_name(peer_id: int, chosen_name: String):
