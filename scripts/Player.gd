@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var run_speed: float = 200.0
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var character_sprite: AnimatedSprite2D = $Sprite
+@onready var name_label: Label = $NameLabel
 
 var sync_timer := 0.0
 var held_item: String = ""
@@ -203,3 +204,7 @@ func update_held_item_icon(item: String):
 		$HeldItemIcon.show()
 	else:
 		$HeldItemIcon.hide()
+		
+func set_player_name(player_name: String):
+	name_label.text = player_name
+	name_label.show()

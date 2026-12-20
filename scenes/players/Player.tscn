@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://btqhqgsxxwqjd" path="res://assets/egg.png" id="7_3js17"]
 [ext_resource type="Texture2D" uid="uid://c0pjgi68dmqq" path="res://assets/flour.png" id="8_6bi8e"]
 [ext_resource type="Texture2D" uid="uid://krt6yrjto7c5" path="res://assets/taiyakiwithoutbg32px.png" id="9_gyri4"]
+[ext_resource type="FontFile" uid="uid://cudie1mnrsr81" path="res://assets/taiyaki-outline.BWmhx9uS.woff2" id="10_3js17"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vodpx"]
 atlas = ExtResource("1_46ybd")
@@ -816,3 +817,13 @@ zoom = Vector2(2, 2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1694928664]
 position = Vector2(0, 11)
 shape = SubResource("CircleShape2D_wciw6")
+
+[node name="NameLabel" type="Label" parent="." unique_id=541938856]
+offset_left = -40.0
+offset_top = 25.0
+offset_right = 40.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("10_3js17")
+theme_override_font_sizes/font_size = 8
+text = "Name"
+horizontal_alignment = 1
