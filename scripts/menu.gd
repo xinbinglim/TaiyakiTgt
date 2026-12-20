@@ -18,22 +18,22 @@ func _ready() -> void:
 		settings_panel.hide())
 	music_volume.value_changed.connect(on_music_volume_changed)
 	play_button.pressed.connect(on_play_pressed)
-	NetworkManager.multiplayer.connected_to_server.connect(on_game_connected)
-	NetworkManager.multiplayer.connection_failed.connect(on_game_connection_failed)
+
 
 func on_play_pressed():
 	var chosen_name := name_input.text.strip_edges()
-	
+
 	if chosen_name.is_empty():
 		name_input.placeholder_text = "Please enter your name!"
 		name_input.grab_focus()
 		return
+
 	NetworkManager.player_name = chosen_name.substr(0, 16)
-	
+
 	play_button.disabled = true
 	play_button.text = "CONNECTING..."
-	
-	NetworkManager.join_server(NetworkManager.LOCAL_SERVER_URL)
+
+	get_tree().change_scene_to_packed(game_scene)
 	
 func on_game_connected():
 	get_tree().change_scene_to_packed(game_scene)

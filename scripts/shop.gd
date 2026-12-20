@@ -25,8 +25,9 @@ func _ready() -> void:
 	chat_panel.hide()
 	chat_input.text_submitted.connect(send_chat_message)
 	send_button.pressed.connect(send_chat_message)
-	if not multiplayer.is_server():
-		call_deferred("notify_server_ready")
+	if not OS.get_cmdline_user_args().has("--server"):
+		multiplayer.connected_to_server.connect(notify_server_ready, CONNECT_ONE_SHOT)
+		NetworkManager.join_server(NetworkManager.LOCAL_SERVER_URL)
 	print("Current scene path: ", get_tree().current_scene.get_path())
 	print("PlayerSpawner path: ", player_spawner.get_path())
 	
