@@ -37,6 +37,10 @@ func _process(delta: float) -> void:
 		)
 
 func _physics_process(delta: float) -> void:
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 	if not is_multiplayer_authority():
 		return
 		
@@ -52,6 +56,8 @@ func _physics_process(delta: float) -> void:
         "move_down"
 	)
 	if Input.is_action_just_pressed("interact"):
+		if get_viewport().gui_get_focus_owner() is LineEdit:
+			return
 		if try_interact():
 			is_interacting = true
 			play_character_animation("interact")
@@ -80,6 +86,7 @@ func _physics_process(delta: float) -> void:
 			rpc("sync_position", global_position)
 	
 func try_interact() -> bool:
+	
 	var nearest_station: Area2D = null
 	var nearest_distance: float = INF
 	

@@ -106,7 +106,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ptf86")
 
 [node name="ChatVBox" type="VBoxContainer" parent="CanvasLayer/ChatPanel" unique_id=1134048461]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="ChatMessages" type="RichTextLabel" parent="CanvasLayer/ChatPanel/ChatVBox" unique_id=230515975]
 custom_minimum_size = Vector2(280, 125)

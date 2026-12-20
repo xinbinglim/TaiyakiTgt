@@ -15,14 +15,15 @@ var next_customer_id := 0
 @onready var chat_panel: PanelContainer = $CanvasLayer/ChatPanel
 @onready var chat_messages: RichTextLabel = $CanvasLayer/ChatPanel/ChatVBox/ChatMessages
 @onready var chat_input: LineEdit = $CanvasLayer/ChatPanel/ChatVBox/InputRow/ChatInput
-
+@onready var send_button: Button = $CanvasLayer/ChatPanel/ChatVBox/InputRow/SendButton
 
 func _ready() -> void:
 	player_spawner.spawn_function = spawn_player
 	multiplayer.peer_connected.connect(on_peer_connected)
 	multiplayer.peer_disconnected.connect(on_peer_disconnected)
 	chat_panel.hide()
-	chat_input.text_submitted.connect(on_chat_sent)
+	chat_input.text_submitted.connect(send_chat_message)
+	send_button.pressed.connect(send_chat_message)
 	
 func on_order_completed(points: int):
 	if not multiplayer.is_server():
@@ -150,12 +151,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not chat_panel.visible:
 			chat_panel.show()
 			chat_input.grab_focus()
-		else:
-			chat_panel.hide()
-			chat_input.release_focus()
+	if event.keycode == KEY_ESCAPE:
+		chat_panel.hide()
+		chat_input.release_focus()
 
-func on_chat_sent(message: String):
-	var clean_message := message.strip_edges()
+func send_chat_message(message: String = ""):
+	var clean_message := chat_input.text.strip_edges()
 	if clean_message.is_empty():
 		return
 	if clean_message.length() > 200:
@@ -163,8 +164,7 @@ func on_chat_sent(message: String):
 	rpc_id(1, "receive_chat_message", clean_message)
 	
 	chat_input.clear()
-	chat_input.release_focus()
-	chat_panel.hide()
+	
 
 @rpc("any_peer", "call_remote", "reliable")
 func receive_chat_message(message: String):
@@ -180,5 +180,6 @@ func receive_chat_message(message: String):
 
 @rpc("authority", "call_local", "reliable")
 func display_chat_message(sender_id: int, message: String):
+	chat_panel.show()
 	chat_messages.add_text("Player " + str(sender_id) + ": " + message + "\n")
 	chat_messages.scroll_to_line(chat_messages.get_line_count())
