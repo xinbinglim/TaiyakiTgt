@@ -18,6 +18,13 @@ size = Vector2(64, 1400)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctpgp"]
 size = Vector2(64, 1400)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptf86"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 0.64705884)
+
 [node name="Shop" type="Node2D" unique_id=1510525041]
 script = ExtResource("1_ge4d2")
 
@@ -84,3 +91,39 @@ offset_top = 30.0
 offset_right = 91.0
 offset_bottom = 53.0
 text = "Coins: 0"
+
+[node name="ChatPanel" type="PanelContainer" parent="CanvasLayer" unique_id=524662840]
+custom_minimum_size = Vector2(320, 190)
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -206.0
+offset_right = 336.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ptf86")
+
+[node name="ChatVBox" type="VBoxContainer" parent="CanvasLayer/ChatPanel" unique_id=1134048461]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ChatMessages" type="RichTextLabel" parent="CanvasLayer/ChatPanel/ChatVBox" unique_id=230515975]
+custom_minimum_size = Vector2(280, 125)
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="InputRow" type="HBoxContainer" parent="CanvasLayer/ChatPanel/ChatVBox" unique_id=347004568]
+layout_mode = 2
+
+[node name="ChatInput" type="LineEdit" parent="CanvasLayer/ChatPanel/ChatVBox/InputRow" unique_id=638186673]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Type a message..."
+
+[node name="SendButton" type="Button" parent="CanvasLayer/ChatPanel/ChatVBox/InputRow" unique_id=1466757787]
+custom_minimum_size = Vector2(60, 32)
+clip_contents = true
+layout_mode = 2
+text = "Send"
