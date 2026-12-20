@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5wq0xwol4f6d"]
 
 [ext_resource type="Script" uid="uid://b0pvnpvgwerac" path="res://scripts/menu.gd" id="1_mj5lg"]
+[ext_resource type="PackedScene" uid="uid://kth2lgyninga" path="res://scenes/shop/shop.tscn" id="2_7jp70"]
 [ext_resource type="Texture2D" uid="uid://f8inkuc2554s" path="res://assets/sakura-1.png" id="2_mj5lg"]
 [ext_resource type="Texture2D" uid="uid://bs5p1eydkrb0b" path="res://assets/sakura-2.png" id="3_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://dngyln8k01lm6" path="res://assets/sakura-3.png" id="4_6cdou"]
@@ -13,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dsfxc7wx8n6g0" path="res://assets/sakura-10.png" id="11_rsfmq"]
 [ext_resource type="Texture2D" uid="uid://csyit8tha2aq0" path="res://assets/taiyaki shop.png" id="12_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://b0xur70iy2k0b" path="res://assets/taiyakiwithoutbg.png" id="13_6cdou"]
+[ext_resource type="AudioStream" uid="uid://cu31ckvxtubyw" path="res://assets/menu_music.mp3" id="14_i42df"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oi1it"]
 animations = [{
@@ -63,11 +65,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mj5lg")
+game_scene = ExtResource("2_7jp70")
 
 [node name="Timer" type="Timer" parent="." unique_id=1531893363]
 autostart = true
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1182418496]
+[node name="bg" type="TextureRect" parent="." unique_id=1182418496]
 layout_mode = 0
 offset_top = -1.0
 offset_right = 1152.0
@@ -93,5 +96,66 @@ offset_bottom = 382.0
 texture = ExtResource("13_6cdou")
 expand_mode = 1
 stretch_mode = 4
+
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=1701230134]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -113.5
+offset_top = -198.0
+offset_right = 111.5
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="NameInput" type="LineEdit" parent="MenuButtons" unique_id=1525804962]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+placeholder_text = "Enter your name..."
+max_length = 16
+
+[node name="PlayButton" type="Button" parent="MenuButtons" unique_id=1467899210]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "PLAY"
+
+[node name="SettingsButton" type="Button" parent="MenuButtons" unique_id=1360979720]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1025502602]
+visible = false
+custom_minimum_size = Vector2(320, 220)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel" unique_id=1789364570]
+layout_mode = 2
+
+[node name="SettingsTitle" type="Label" parent="SettingsPanel/VBoxContainer" unique_id=45782911]
+layout_mode = 2
+
+[node name="MusicVolume" type="HSlider" parent="SettingsPanel/VBoxContainer" unique_id=81228758]
+layout_mode = 2
+value = 70.0
+
+[node name="BackButton" type="Button" parent="SettingsPanel/VBoxContainer" unique_id=26764434]
+layout_mode = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=604975629]
+stream = ExtResource("14_i42df")
+autoplay = true
+bus = &"Music"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

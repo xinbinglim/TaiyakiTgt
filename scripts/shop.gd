@@ -7,6 +7,7 @@ var coins := 0
 var customer_active := false
 var customer_loop_started := false
 var next_customer_id := 0
+var player_names: Dictionary = {}
 
 @onready var player_spawner : MultiplayerSpawner = $PlayerSpawner
 @onready var customer_spawn : Marker2D = $CustomerSpawn
@@ -24,6 +25,9 @@ func _ready() -> void:
 	chat_panel.hide()
 	chat_input.text_submitted.connect(send_chat_message)
 	send_button.pressed.connect(send_chat_message)
+	if not multiplayer.is_server():
+		call_deferred("send_player_name")
+	
 	
 func on_order_completed(points: int):
 	if not multiplayer.is_server():
@@ -181,5 +185,27 @@ func receive_chat_message(message: String):
 @rpc("authority", "call_local", "reliable")
 func display_chat_message(sender_id: int, message: String):
 	chat_panel.show()
-	chat_messages.add_text("Player " + str(sender_id) + ": " + message + "\n")
+	var sender_name:= str(player_names.get(sender_id, "Player " + str(sender_id)))
+	chat_messages.add_text(sender_name + ": " + message + "\n")
 	chat_messages.scroll_to_line(chat_messages.get_line_count())
+
+func send_player_name():
+	rpc_id(1, "register_player_name", NetworkManager.player_name)
+	
+@rpc("any_peer", "call_remote", "reliable")
+func register_player_name(chosen_name: String):
+	if not multiplayer.is_server():
+		return
+	
+	var sender_id := multiplayer.get_remote_sender_id()
+	var clean_name := chosen_name.strip_edges().substr(0, 16)
+	
+	if clean_name.is_empty():
+		clean_name = "Player " + str(sender_id)
+	
+	player_names[sender_id] = clean_name
+	rpc("sync_player_name", sender_id, clean_name)
+
+@rpc("authority", "call_local", "reliable")
+func sync_player_name(peer_id: int, chosen_name: String):
+	player_names[peer_id] = chosen_name
