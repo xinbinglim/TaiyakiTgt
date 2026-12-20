@@ -27,6 +27,8 @@ func _ready() -> void:
 	send_button.pressed.connect(send_chat_message)
 	if not multiplayer.is_server():
 		call_deferred("notify_server_ready")
+	print("Current scene path: ", get_tree().current_scene.get_path())
+	print("PlayerSpawner path: ", player_spawner.get_path())
 	
 func notify_server_ready():
 	await get_tree().process_frame
