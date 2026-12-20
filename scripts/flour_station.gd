@@ -8,7 +8,7 @@ func _ready() -> void:
 	original_modulate = modulate
 
 func interact(player: Node):
-	player.pick_up_item("Flour")
+	player.pick_up_item("flour")
 	flash.rpc()
 	
 @rpc("authority", "call_local", "reliable")

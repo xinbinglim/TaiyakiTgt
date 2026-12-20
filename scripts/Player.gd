@@ -192,6 +192,9 @@ func on_animation_finished():
 
 
 func update_held_item_icon(item: String):
+	print("Updating held item icon: ", item)
+	print("Available animations: ", $HeldItemIcon.sprite_frames.get_animation_names())
+	
 	if item.is_empty():
 		$HeldItemIcon.hide()
 		return

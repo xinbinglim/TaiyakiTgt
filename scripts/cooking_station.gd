@@ -24,7 +24,7 @@ func interact(player: Node):
 	if is_cooking:
 		print("Still cooking...")
 		return
-	if player.held_item == "Batter":
+	if player.held_item == "batter":
 		player.consume_item()
 		is_cooking = true
 		rpc("sync_state", is_cooking, is_ready)

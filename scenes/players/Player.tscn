@@ -769,6 +769,11 @@ animations = [{
 "name": &"flour",
 "speed": 5.0
 }, {
+"frames": [],
+"loop": 1,
+"name": &"nothing",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("9_gyri4")
@@ -797,7 +802,7 @@ animation = &"interact_up_right"
 position = Vector2(0, -15)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_j642q")
-animation = &"batter"
+animation = &"nothing"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1325841340]
 position = Vector2(0, 11)

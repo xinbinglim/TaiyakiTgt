@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cxvydd3ekda24" path="res://scripts/mixing_station.gd" id="1_avkxo"]
 [ext_resource type="Texture2D" uid="uid://c7w1xbw0ovi48" path="res://assets/mixing.png" id="2_jqfem"]
 [ext_resource type="FontFile" uid="uid://cudie1mnrsr81" path="res://assets/taiyaki-outline.BWmhx9uS.woff2" id="3_8gyvx"]
+[ext_resource type="Texture2D" uid="uid://btqhqgsxxwqjd" path="res://assets/egg.png" id="4_baxj5"]
+[ext_resource type="Texture2D" uid="uid://c0pjgi68dmqq" path="res://assets/flour.png" id="5_y0t11"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qaxay"]
 radius = 45.0
@@ -34,3 +36,37 @@ theme_override_fonts/font = ExtResource("3_8gyvx")
 text = "Mix"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="RequirementDisplay" type="VBoxContainer" parent="." unique_id=1521913631]
+offset_left = -34.0
+offset_top = -81.0
+offset_right = 34.0
+offset_bottom = -29.0
+
+[node name="NeedsLabel" type="Label" parent="RequirementDisplay" unique_id=313493743]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_8gyvx")
+text = "Needs:"
+horizontal_alignment = 1
+
+[node name="IngredientIcons" type="HBoxContainer" parent="RequirementDisplay" unique_id=763152219]
+layout_mode = 2
+
+[node name="Egg" type="TextureRect" parent="RequirementDisplay/IngredientIcons" unique_id=63829877]
+layout_mode = 2
+texture = ExtResource("4_baxj5")
+
+[node name="Flour" type="TextureRect" parent="RequirementDisplay/IngredientIcons" unique_id=1271340790]
+layout_mode = 2
+texture = ExtResource("5_y0t11")
+
+[node name="ReadyLabel" type="Label" parent="." unique_id=1325931933]
+offset_left = -37.0
+offset_top = -47.0
+offset_right = 37.0
+offset_bottom = -24.0
+theme_override_fonts/font = ExtResource("3_8gyvx")
+theme_override_font_sizes/font_size = 8
+text = "THE BATTER IS READY!
+Bring it to cook!"
+horizontal_alignment = 1
