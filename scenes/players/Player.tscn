@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://djvlcl4bg7y0i" path="res://assets/characters/16x32 Interact-Sheet.png" id="3_smcha"]
 [ext_resource type="Texture2D" uid="uid://kheqjjoxxx75" path="res://assets/characters/16x32 Run-Sheet.png" id="4_8edsi"]
 [ext_resource type="Texture2D" uid="uid://ccad4j5s5dn1n" path="res://assets/characters/16x32 Walk-Sheet.png" id="5_7166c"]
+[ext_resource type="Texture2D" uid="uid://c7w1xbw0ovi48" path="res://assets/mixing.png" id="6_shwb6"]
+[ext_resource type="Texture2D" uid="uid://btqhqgsxxwqjd" path="res://assets/egg.png" id="7_3js17"]
+[ext_resource type="Texture2D" uid="uid://c0pjgi68dmqq" path="res://assets/flour.png" id="8_6bi8e"]
+[ext_resource type="Texture2D" uid="uid://krt6yrjto7c5" path="res://assets/taiyakiwithoutbg32px.png" id="9_gyri4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vodpx"]
 atlas = ExtResource("1_46ybd")
@@ -739,6 +743,41 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_j642q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_shwb6")
+}],
+"loop": 1,
+"name": &"batter",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3js17")
+}],
+"loop": 1,
+"name": &"egg",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_6bi8e")
+}],
+"loop": 1,
+"name": &"flour",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_gyri4")
+}],
+"loop": 1,
+"name": &"taiyaki",
+"speed": 5.0
+}]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vodpx"]
 radius = 7.0
 height = 26.0
@@ -753,6 +792,12 @@ script = ExtResource("1_vodpx")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=363322055]
 sprite_frames = SubResource("SpriteFrames_8edsi")
 animation = &"interact_up_right"
+
+[node name="HeldItemIcon" type="AnimatedSprite2D" parent="." unique_id=1637466432]
+position = Vector2(0, -15)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_j642q")
+animation = &"batter"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1325841340]
 position = Vector2(0, 11)

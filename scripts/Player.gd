@@ -132,6 +132,7 @@ func pick_up_item(item_name: String):
 		return
 	held_item = item_name
 	rpc("sync_held_item", held_item)
+	update_held_item_icon(item_name)
 	print("Picked up: ", held_item)
 
 func consume_item():
@@ -139,6 +140,7 @@ func consume_item():
 		return
 	held_item = ""
 	rpc("sync_held_item", held_item)
+	update_held_item_icon(held_item)
 
 @rpc("any_peer", "call_local", 'reliable')
 func sync_held_item(item_name: String):
@@ -146,6 +148,7 @@ func sync_held_item(item_name: String):
 	if sender_id != 0 and sender_id != 1:
 		return
 	held_item = item_name
+	update_held_item_icon(item_name)
 
 
 @rpc("authority", "call_remote", 'reliable')
@@ -186,3 +189,14 @@ func sync_character_animation(animation_name: String, flip: bool):
 func on_animation_finished():
 	if character_sprite.animation.begins_with("interact_"):
 		is_interacting = false
+
+
+func update_held_item_icon(item: String):
+	if item.is_empty():
+		$HeldItemIcon.hide()
+		return
+	if $HeldItemIcon.sprite_frames.has_animation(item):
+		$HeldItemIcon.play(item)
+		$HeldItemIcon.show()
+	else:
+		$HeldItemIcon.hide()

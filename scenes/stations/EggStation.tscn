@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bfbem6b058o5b"]
 
 [ext_resource type="Script" uid="uid://bjeumdoabjqia" path="res://scripts/egg_station.gd" id="1_6rgpn"]
+[ext_resource type="Texture2D" uid="uid://btqhqgsxxwqjd" path="res://assets/egg.png" id="2_aaj0b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gwb17"]
 radius = 28.0
@@ -18,12 +19,5 @@ color = Color(1, 0.92156863, 0.35686275, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=784138251]
 shape = SubResource("CircleShape2D_gwb17")
 
-[node name="Label" type="Label" parent="." unique_id=121196796]
-offset_left = -32.0
-offset_top = -12.0
-offset_right = 31.0
-offset_bottom = 11.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "Get Egg"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=691233437]
+texture = ExtResource("2_aaj0b")

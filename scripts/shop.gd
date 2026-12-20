@@ -29,6 +29,11 @@ func _ready() -> void:
 		call_deferred("notify_server_ready")
 	
 func notify_server_ready():
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not multiplayer.has_multiplayer_peer():
+		return
+
 	rpc_id(1, "client_ready", NetworkManager.player_name)
 
 

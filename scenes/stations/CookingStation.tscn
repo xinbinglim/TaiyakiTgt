@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dfa36jc88q3fi"]
 
 [ext_resource type="Script" uid="uid://bbensj7xxwpxt" path="res://scripts/cooking_station.gd" id="1_nns07"]
+[ext_resource type="FontFile" uid="uid://cudie1mnrsr81" path="res://assets/taiyaki-outline.BWmhx9uS.woff2" id="2_rvf5p"]
+[ext_resource type="Texture2D" uid="uid://csm5i23ljlfxx" path="res://assets/pan.png" id="3_kxvns"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_avkxo"]
 radius = 45.0
@@ -20,10 +22,15 @@ shape = SubResource("CircleShape2D_avkxo")
 
 [node name="Label" type="Label" parent="." unique_id=415607812]
 offset_left = -31.0
-offset_top = -12.0
+offset_top = 7.0
 offset_right = 32.0
-offset_bottom = 11.0
+offset_bottom = 24.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "Cooking"
+theme_override_fonts/font = ExtResource("2_rvf5p")
+text = "Cook"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=579678161]
+position = Vector2(0, -7)
+texture = ExtResource("3_kxvns")

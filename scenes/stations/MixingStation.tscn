@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bylbyp8k3s5bg"]
 
 [ext_resource type="Script" uid="uid://cxvydd3ekda24" path="res://scripts/mixing_station.gd" id="1_avkxo"]
+[ext_resource type="Texture2D" uid="uid://c7w1xbw0ovi48" path="res://assets/mixing.png" id="2_jqfem"]
+[ext_resource type="FontFile" uid="uid://cudie1mnrsr81" path="res://assets/taiyaki-outline.BWmhx9uS.woff2" id="3_8gyvx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qaxay"]
 radius = 45.0
@@ -18,12 +20,17 @@ color = Color(0.76862746, 0.60784316, 0.4745098, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718650286]
 shape = SubResource("CircleShape2D_qaxay")
 
-[node name="Label" type="Label" parent="." unique_id=223872622]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411845732]
+position = Vector2(0, -8)
+texture = ExtResource("2_jqfem")
+
+[node name="Label" type="Label" parent="." unique_id=2045460322]
 offset_left = -31.0
-offset_top = -12.0
+offset_top = 7.0
 offset_right = 32.0
-offset_bottom = 11.0
+offset_bottom = 24.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "Mixing"
+theme_override_fonts/font = ExtResource("3_8gyvx")
+text = "Mix"
 horizontal_alignment = 1
 vertical_alignment = 1
