@@ -30,9 +30,15 @@ func _ready() -> void:
 	
 func notify_server_ready():
 	await get_tree().process_frame
-	await get_tree().process_frame
+
 	if not multiplayer.has_multiplayer_peer():
 		return
+
+	if get_node_or_null("/root/Shop/PlayerSpawner") == null:
+		print("PlayerSpawner not ready!")
+		return
+
+	await get_tree().create_timer(0.5).timeout
 
 	rpc_id(1, "client_ready", NetworkManager.player_name)
 
