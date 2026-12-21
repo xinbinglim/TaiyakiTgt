@@ -69,7 +69,10 @@ func on_peer_connected(id: int):
 	print("Player connected: ", id)
 
 func on_peer_disconnected(id: int):
-	print("Player disconnected: ", id)
+	if id == multiplayer.get_unique_id():
+		print("MY CONNECTION DISCONNECTED!")
+	else:
+		print("OTHER PLAYER DISCONNECTED: ", id)
 
 func on_connected():
 	print("Successfully connected to server!")
