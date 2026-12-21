@@ -59,7 +59,7 @@ func client_ready(chosen_name: String):
 		print("Client ready, spawning player: ", peer_id)
 		player_spawner.spawn(peer_id)
 	for existing_peer_id in player_names:
-		rpc("sync_player_name", int(existing_peer_id), player_names[existing_peer_id])
+		rpc_id(peer_id, "sync_player_name", int(existing_peer_id), player_names[existing_peer_id])
 	player_names[peer_id] = clean_name
 	if customer_active:
 		rpc_id(peer_id, "spawn_customer", next_customer_id)
