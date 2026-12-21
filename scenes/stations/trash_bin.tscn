@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://e6gn8vwydqjw"]
+
+[ext_resource type="Script" uid="uid://dludqulv0c3bv" path="res://scripts/trash_bin.gd" id="1_uapnv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ctpgp"]
+radius = 28.0
+
+[node name="TrashBin" type="Area2D" unique_id=655169815]
+script = ExtResource("1_uapnv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1692504732]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.5931336, 0.59313357, 0.59313357, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=927506846]
+shape = SubResource("CircleShape2D_ctpgp")

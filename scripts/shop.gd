@@ -53,15 +53,14 @@ func client_ready(chosen_name: String):
 	var peer_id := multiplayer.get_remote_sender_id()
 	var clean_name := chosen_name.strip_edges().substr(0, 16)
 	if clean_name.is_empty():
-		clean_name = "Player " + str(peer_id)
-		
-	player_names[peer_id] = clean_name
+		clean_name = "Player " + str(peer_id)	
+	
 	if not $Players.has_node(str(peer_id)):
 		print("Client ready, spawning player: ", peer_id)
 		player_spawner.spawn(peer_id)
-	
-	rpc("sync_player_name", peer_id, clean_name)
-	
+	for existing_peer_id in player_names:
+		rpc("sync_player_name", int(existing_peer_id), player_names[existing_peer_id])
+	player_names[peer_id] = clean_name
 	if customer_active:
 		rpc_id(peer_id, "spawn_customer", next_customer_id)
 	

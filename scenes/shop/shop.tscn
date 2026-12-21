@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bfbem6b058o5b" path="res://scenes/stations/EggStation.tscn" id="2_ctpgp"]
 [ext_resource type="PackedScene" uid="uid://dbbc1fmjt73vp" path="res://scenes/stations/FlourStation.tscn" id="2_qaxay"]
 [ext_resource type="PackedScene" uid="uid://dfa36jc88q3fi" path="res://scenes/stations/CookingStation.tscn" id="4_ctpgp"]
+[ext_resource type="PackedScene" uid="uid://e6gn8vwydqjw" path="res://scenes/stations/trash_bin.tscn" id="6_ptf86"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qaxay"]
 size = Vector2(2000, 64)
@@ -70,6 +71,9 @@ position = Vector2(1000, 500)
 
 [node name="CookingStation" parent="." unique_id=1115830807 instance=ExtResource("4_ctpgp")]
 position = Vector2(1200, 500)
+
+[node name="TrashBin" parent="." unique_id=655169815 instance=ExtResource("6_ptf86")]
+position = Vector2(880, 500)
 
 [node name="Players" type="Node2D" parent="." unique_id=710637224]
 
