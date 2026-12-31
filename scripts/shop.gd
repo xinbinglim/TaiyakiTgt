@@ -8,7 +8,9 @@ var customer_active := false
 var customer_loop_started := false
 var next_customer_id := 0
 var player_names: Dictionary = {}
+var score_initialized := false
 
+@onready var coin_popup: Label = $CanvasLayer/CoinPopup
 @onready var player_spawner : MultiplayerSpawner = $PlayerSpawner
 @onready var customer_spawn : Marker2D = $CustomerSpawn
 @onready var customer_waiting_spot: Marker2D = $CustomerWaitingSpot
@@ -193,12 +195,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not chat_panel.visible:
 			chat_panel.show()
 			chat_input.grab_focus()
-	if event.keycode == KEY_ESCAPE:
-		chat_panel.hide()
+		else:
+			chat_panel.hide()
+			chat_input.release_focus()
+
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton and event.pressed):
+		return
+	if chat_input.has_focus() and not chat_input.get_global_rect().has_point(event.position):
 		chat_input.release_focus()
 
 func send_chat_message(message: String = ""):
 	var clean_message := chat_input.text.strip_edges()
+	chat_input.release_focus()
 	if clean_message.is_empty():
 		return
 	if clean_message.length() > 200:
@@ -206,6 +215,7 @@ func send_chat_message(message: String = ""):
 	rpc_id(1, "receive_chat_message", clean_message)
 	
 	chat_input.clear()
+	
 	
 
 @rpc("any_peer", "call_remote", "reliable")

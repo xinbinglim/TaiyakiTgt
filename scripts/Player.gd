@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var character_sprite: AnimatedSprite2D = $Sprite
 @onready var name_label: Label = $NameLabel
+@onready var interact_label: Label = $InteractLabel
 
 var sync_timer := 0.0
 var held_item: String = ""
@@ -35,6 +36,10 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(
 			target_position,
 			1.0 - exp(-18.0 * delta)
+		)
+	else:
+		interact_label.visible = interaction_area.get_overlapping_areas().any(
+			func(area): return area.is_in_group("interactable")
 		)
 
 func _physics_process(delta: float) -> void:

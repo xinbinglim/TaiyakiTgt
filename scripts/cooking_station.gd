@@ -8,7 +8,7 @@ var flash_tween: Tween
 var original_modulate: Color
 
 @onready var status_label: Label = $StatusLabel
-
+@onready var cook_progress: ProgressBar = $CookProgress
 
 func _ready() -> void:
 	add_to_group("interactable")
@@ -66,6 +66,11 @@ func sync_state(cooking: bool, ready: bool):
 	is_cooking = cooking
 	is_ready = ready
 	update_display()
+	
+	cook_progress.visible = cooking
+	if cooking:
+		cook_progress.value = 0
+		create_tween().tween_property(cook_progress, "value", 100.0, 4.0)
 
 
 @rpc("authority", "call_local", "reliable")

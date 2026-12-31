@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dbbc1fmjt73vp" path="res://scenes/stations/FlourStation.tscn" id="2_qaxay"]
 [ext_resource type="PackedScene" uid="uid://dfa36jc88q3fi" path="res://scenes/stations/CookingStation.tscn" id="4_ctpgp"]
 [ext_resource type="PackedScene" uid="uid://e6gn8vwydqjw" path="res://scenes/stations/trash_bin.tscn" id="6_ptf86"]
+[ext_resource type="FontFile" uid="uid://cudie1mnrsr81" path="res://assets/taiyaki-outline.BWmhx9uS.woff2" id="7_ge4d2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qaxay"]
 size = Vector2(2000, 64)
@@ -94,6 +95,8 @@ offset_left = 30.0
 offset_top = 30.0
 offset_right = 91.0
 offset_bottom = 53.0
+theme_override_fonts/font = ExtResource("7_ge4d2")
+theme_override_font_sizes/font_size = 32
 text = "Coins: 0"
 
 [node name="ChatPanel" type="PanelContainer" parent="CanvasLayer" unique_id=524662840]
@@ -131,3 +134,14 @@ custom_minimum_size = Vector2(60, 32)
 clip_contents = true
 layout_mode = 2
 text = "Send"
+
+[node name="CoinPopup" type="Label" parent="CanvasLayer" unique_id=1637300705]
+visible = false
+offset_left = 59.0
+offset_top = 62.0
+offset_right = 99.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(1, 0.85882354, 0, 1)
+theme_override_fonts/font = ExtResource("7_ge4d2")
+text = "+0"
+horizontal_alignment = 1

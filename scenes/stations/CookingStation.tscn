@@ -7,6 +7,36 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_avkxo"]
 radius = 45.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gyri4"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3js17"]
+bg_color = Color(0, 0.7249763, 0.21610284, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 3
+
 [node name="CookingStation" type="Area2D" unique_id=1115830807]
 script = ExtResource("1_nns07")
 
@@ -46,3 +76,13 @@ text = "NEEDS BATTER"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_trim_flags = 128
+
+[node name="CookProgress" type="ProgressBar" parent="." unique_id=2022926279]
+offset_left = -30.0
+offset_top = 28.0
+offset_right = 30.0
+offset_bottom = 34.0
+theme_override_styles/background = SubResource("StyleBoxFlat_gyri4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3js17")
+value = 80.0
+show_percentage = false
