@@ -20,6 +20,7 @@ var player_names: Dictionary = {}
 
 func _ready() -> void:
 	player_spawner.spawn_function = spawn_player
+	player_spawner.spawned.connect(on_player_spawned)
 	multiplayer.peer_connected.connect(on_peer_connected)
 	multiplayer.peer_disconnected.connect(on_peer_disconnected)
 	chat_panel.hide()
@@ -60,7 +61,11 @@ func client_ready(chosen_name: String):
 		player_spawner.spawn(peer_id)
 	for existing_peer_id in player_names:
 		rpc_id(peer_id, "sync_player_name", int(existing_peer_id), player_names[existing_peer_id])
-	player_names[peer_id] = clean_name
+	rpc("sync_player_name", peer_id, clean_name)
+	rpc_id(peer_id, "sync_score", coins)
+	for player in $Players.get_children():
+		if player.held_item != "":
+			player.rpc_id(peer_id, "sync_held_item", player.held_item)
 	if customer_active:
 		rpc_id(peer_id, "spawn_customer", next_customer_id)
 	
@@ -108,7 +113,8 @@ func on_peer_connected(peer_id: int):
 func on_peer_disconnected(peer_id: int):
 	if not multiplayer.is_server():
 		return
-		
+	
+	player_names.erase(peer_id)
 	var player = $Players.get_node_or_null(str(peer_id))
 	
 	if player:
@@ -230,3 +236,8 @@ func sync_player_name(peer_id: int, chosen_name: String):
 
 	if player:
 		player.set_player_name(chosen_name)
+
+func on_player_spawned(player: Node):
+	var peer_id := int(player.name)
+	if player_names.has(peer_id):
+		player.set_player_name(player_names[peer_id])
